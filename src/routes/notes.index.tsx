@@ -49,9 +49,11 @@ function Home() {
           {list.map((n) => (
             <li key={n.id}>
               <Link to="/notes/$id" params={{ id: n.id }} className="flex items-center gap-3 rounded-xl border bg-card p-3 hover:bg-accent">
-                <span className="size-2 shrink-0 rounded-sm bg-primary" />
+                <span className={`size-2 shrink-0 rounded-sm ${n.priority === "high" ? "bg-destructive" : "bg-primary"}`} />
                 <span className="shrink-0 text-xs text-muted-foreground">{new Date(n.date).toLocaleDateString()}</span>
-                <span className="min-w-0 truncate font-medium">{n.title || "Untitled"}</span>
+                <span className="min-w-0 flex-1 truncate font-medium">{n.title || "Untitled"}</span>
+                {n.due && <span className="shrink-0 text-xs text-muted-foreground">Due {new Date(n.due + "T00:00").toLocaleDateString()}</span>}
+                {n.priority && n.priority !== "none" && <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${prClass[n.priority]}`}>{n.priority}</span>}
               </Link>
             </li>
           ))}
@@ -61,3 +63,5 @@ function Home() {
     </Phone>
   );
 }
+
+const prClass: Record<string, string> = { low: "bg-secondary", medium: "bg-highlight", high: "bg-destructive text-destructive-foreground" };

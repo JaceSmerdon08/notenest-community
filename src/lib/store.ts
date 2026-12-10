@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-export type Note = { id: string; title: string; body: string; date: string };
+export type Priority = "none" | "low" | "medium" | "high";
+export type Note = { id: string; title: string; body: string; date: string; due?: string; priority?: Priority };
 export type State = {
   agreed: boolean;
   purchased: boolean;
